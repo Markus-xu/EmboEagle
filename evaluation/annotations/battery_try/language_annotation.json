@@ -1,0 +1,15 @@
+{
+  "task": "battery_try",
+  "variants": [
+    {
+      "id": 0,
+      "instructions": [
+        "Use dual arm to pick up the batteries and place them into the battery slots in the positive direction.",
+        "Pick up the left battery and place it into the battery slot in the negative direction.",
+        "Pick up the right battery and place it into the battery slot in the negative direction.",
+        "Pick up the left battery and place it into the battery slot in the positive direction."
+      ],
+      "key": "variant_0"
+    }
+  ]
+}

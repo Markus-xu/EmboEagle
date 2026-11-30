@@ -1,0 +1,77 @@
+{
+  "task": "cover_blocks",
+  "variants": [
+    {
+      "id": 0,
+      "instructions": [
+        "Cover the left block with the left cover.",
+        "Cover the middle block with the middle cover.",
+        "Cover the right block with the right cover.",
+        "Open the right cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the middle cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the left cover to uncover the blocks in the order of red, green, and blue."
+      ],
+      "key": "variant_0"
+    },
+    {
+      "id": 1,
+      "instructions": [
+        "Cover the left block with the left cover.",
+        "Cover the middle block with the middle cover.",
+        "Cover the right block with the right cover.",
+        "Open the left cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the middle cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the right cover to uncover the blocks in the order of red, green, and blue."
+      ],
+      "key": "variant_1"
+    },
+    {
+      "id": 2,
+      "instructions": [
+        "Cover the left block with the left cover.",
+        "Cover the middle block with the middle cover.",
+        "Cover the right block with the right cover.",
+        "Open the middle cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the left cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the right cover to uncover the blocks in the order of red, green, and blue."
+      ],
+      "key": "variant_2"
+    },
+    {
+      "id": 3,
+      "instructions": [
+        "Cover the left block with the left cover.",
+        "Cover the middle block with the middle cover.",
+        "Cover the right block with the right cover.",
+        "Open the right cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the left cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the middle cover to uncover the blocks in the order of red, green, and blue."
+      ],
+      "key": "variant_3"
+    },
+    {
+      "id": 4,
+      "instructions": [
+        "Cover the left block with the left cover.",
+        "Cover the middle block with the middle cover.",
+        "Cover the right block with the right cover.",
+        "Open the middle cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the right cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the left cover to uncover the blocks in the order of red, green, and blue."
+      ],
+      "key": "variant_4"
+    },
+    {
+      "id": 5,
+      "instructions": [
+        "Cover the left block with the left cover.",
+        "Cover the middle block with the middle cover.",
+        "Cover the right block with the right cover.",
+        "Open the left cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the right cover to uncover the blocks in the order of red, green, and blue.",
+        "Open the middle cover to uncover the blocks in the order of red, green, and blue."
+      ],
+      "key": "variant_5"
+    }
+  ]
+}

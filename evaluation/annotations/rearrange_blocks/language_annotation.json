@@ -1,0 +1,23 @@
+{
+  "task": "rearrange_blocks",
+  "variants": [
+    {
+      "id": 0,
+      "instructions": [
+        "Pick up the left block and move it to the left empty mat.",
+        "Press button.",
+        "Pick up the right block and move it between the two mats."
+      ],
+      "key": "variant_0"
+    },
+    {
+      "id": 1,
+      "instructions": [
+        "Pick up the right block and move it to the right empty mat.",
+        "Press button.",
+        "Pick up the left block and move it between the two mats."
+      ],
+      "key": "variant_1"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "task": "observe_and_pickup",
+  "variants": [
+    {
+      "id": 0,
+      "instructions": [
+        "Wait for wall appear.",
+        "Pick up the target object."
+      ],
+      "key": "variant_0"
+    }
+  ]
+}

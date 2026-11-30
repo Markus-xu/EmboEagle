@@ -1,0 +1,11 @@
+[
+  "observe_and_pickup",
+  "swap_T",
+  "press_button",
+  "rearrange_blocks",
+  "put_back_block",
+  "cover_blocks",
+  "swap_blocks",
+  "blocks_ranking_try",
+  "battery_try"
+]

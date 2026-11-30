@@ -1,0 +1,14 @@
+{
+  "task": "press_button",
+  "variants": [
+    {
+      "id": 0,
+      "instructions": [
+        "Press the left button one time.",
+        "Press the middle button one time.",
+        "Press the confirm button."
+      ],
+      "key": "variant_0"
+    }
+  ]
+}

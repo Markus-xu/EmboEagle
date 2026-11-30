@@ -1,0 +1,15 @@
+{
+  "task": "swap_T",
+  "variants": [
+    {
+      "id": 0,
+      "instructions": [
+        "Pick up both T-blocks with dual arms.",
+        "Move dual arms to original position.",
+        "Use the left arm to place the red T-block into the initial pose of the blue T-block.",
+        "Use the right arm to place the blue T-block into the initial pose of the red T-block."
+      ],
+      "key": "variant_0"
+    }
+  ]
+}

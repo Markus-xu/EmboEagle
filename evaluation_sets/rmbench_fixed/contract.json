@@ -1,0 +1,22 @@
+{
+  "dataset_id": "rmbench_fixed",
+  "tasks": [
+    "observe_and_pickup",
+    "swap_T",
+    "press_button",
+    "rearrange_blocks",
+    "put_back_block",
+    "cover_blocks",
+    "swap_blocks",
+    "blocks_ranking_try",
+    "battery_try"
+  ],
+  "task_config": "demo_clean",
+  "embodiment": "aloha-agilex",
+  "instruction_type": "unseen",
+  "evaluation_policy": "Reuse fixed task/seed pairs, full instructions, runtime configuration and native step limits.",
+  "asset_policy": "Configure externally installed binary assets before evaluation.",
+  "episodes_per_task": 100,
+  "verification_scope": "Published protocol integrity only; no expert acceptance records or scene snapshots are distributed.",
+  "scene_generation": "Construct each scene from its fixed seed using the included runtime and configured external assets."
+}

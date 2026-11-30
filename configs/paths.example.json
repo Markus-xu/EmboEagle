@@ -1,0 +1,22 @@
+{
+  "longwam_workspace": "external/LongLive",
+  "longwam_source": "external/LongLive/Long-WAM",
+  "rmbench_source": "external/RMBench",
+  "python": ".venv-policy/bin/python",
+  "checkpoint": "models/action30k/step_030000.pt",
+  "gate_bundle": "models/gate/rmbench_gate.npz",
+  "policy_bundle": "configs/longwam",
+  "normalization": "models/action30k/dataset_stats.json",
+  "sam3_source": "external/sam3",
+  "sam3_checkpoint": "models/sam3/sam3.pt",
+  "sam3_bpe": "external/sam3/sam3/assets/bpe_simple_vocab_16e6.txt.gz",
+  "graspgen_source": "external/GraspGen",
+  "graspgen_checkpoint": "models/graspgen/graspgen_franka_panda_gen.pth",
+  "graspgen_discriminator_checkpoint": "models/graspgen/graspgen_franka_panda_dis.pth",
+  "perception_python": ".venv-perception/bin/python",
+  "additional_perception_pythonpath": [],
+  "robot_assets": "external/RMBench/assets/embodiments/aloha-agilex",
+  "objects": "external/RMBench/assets/objects",
+  "background_texture": "external/RMBench/assets/background_texture",
+  "additional_pythonpath": []
+}

@@ -1,0 +1,22 @@
+{
+  "task": "blocks_ranking_try",
+  "variants": [
+    {
+      "id": 0,
+      "instructions": [
+        "Press the button.",
+        "Swap the middle block and the right block.",
+        "Press the button.",
+        "Swap the left block and the right block.",
+        "Press the button.",
+        "Swap the left block and the middle block.",
+        "Press the button.",
+        "Swap the middle block and the right block.",
+        "Press the button.",
+        "Swap the left block and the right block.",
+        "Press the button."
+      ],
+      "key": "variant_0"
+    }
+  ]
+}

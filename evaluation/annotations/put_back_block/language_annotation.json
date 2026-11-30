@@ -1,0 +1,41 @@
+{
+  "task": "put_back_block",
+  "variants": [
+    {
+      "id": 0,
+      "instructions": [
+        "Pick up the block and move it to the center position.",
+        "Press the button.",
+        "Move the block back to the front mat."
+      ],
+      "key": "variant_0"
+    },
+    {
+      "id": 1,
+      "instructions": [
+        "Pick up the block and move it to the center position.",
+        "Press the button.",
+        "Move the block back to the back mat."
+      ],
+      "key": "variant_1"
+    },
+    {
+      "id": 2,
+      "instructions": [
+        "Pick up the block and move it to the center position.",
+        "Press the button.",
+        "Move the block back to the left mat."
+      ],
+      "key": "variant_2"
+    },
+    {
+      "id": 3,
+      "instructions": [
+        "Pick up the block and move it to the center position.",
+        "Press the button.",
+        "Move the block back to the right mat."
+      ],
+      "key": "variant_3"
+    }
+  ]
+}

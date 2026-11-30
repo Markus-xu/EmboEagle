@@ -1,0 +1,400 @@
+{
+  "render_freq": 0,
+  "episode_num": 50,
+  "use_seed": false,
+  "save_freq": 15,
+  "embodiment": [
+    "aloha-agilex"
+  ],
+  "language_num": 1,
+  "domain_randomization": {
+    "random_background": false,
+    "cluttered_table": false,
+    "clean_background_rate": 1,
+    "random_head_camera_dis": 0,
+    "random_table_height": 0,
+    "random_light": false,
+    "crazy_random_light_rate": 0
+  },
+  "camera": {
+    "head_camera_type": "LargeView",
+    "wrist_camera_type": "LargeView",
+    "collect_head_camera": true,
+    "collect_wrist_camera": true
+  },
+  "data_type": {
+    "rgb": true,
+    "third_view": true,
+    "depth": false,
+    "pointcloud": false,
+    "observer": false,
+    "endpose": true,
+    "qpos": true,
+    "mesh_segmentation": false,
+    "actor_segmentation": false
+  },
+  "pcd_down_sample_num": 1024,
+  "pcd_crop": true,
+  "save_path": "sim_data",
+  "clear_cache_freq": 5,
+  "collect_data": true,
+  "eval_video_log": true,
+  "task_name": "put_back_block",
+  "task_config": "demo_clean",
+  "eval_mode": true,
+  "is_test": true,
+  "save_data": false,
+  "eval_video_save_dir": null,
+  "dual_arm": true,
+  "dual_arm_embodied": true,
+  "left_robot_file": "assets/embodiments/aloha-agilex",
+  "right_robot_file": "assets/embodiments/aloha-agilex",
+  "left_embodiment_config": {
+    "urdf_path": "./urdf/arx5_description_isaac.urdf",
+    "srdf_path": "./srdf/arx5_description_isaac.srdf",
+    "joint_stiffness": 1000,
+    "joint_damping": 200,
+    "gripper_stiffness": 1000,
+    "gripper_damping": 200,
+    "move_group": [
+      "fl_link6",
+      "fr_link6"
+    ],
+    "ee_joints": [
+      "fl_joint6",
+      "fr_joint6"
+    ],
+    "arm_joints_name": [
+      [
+        "fl_joint1",
+        "fl_joint2",
+        "fl_joint3",
+        "fl_joint4",
+        "fl_joint5",
+        "fl_joint6"
+      ],
+      [
+        "fr_joint1",
+        "fr_joint2",
+        "fr_joint3",
+        "fr_joint4",
+        "fr_joint5",
+        "fr_joint6"
+      ]
+    ],
+    "gripper_name": [
+      {
+        "base": "fl_joint7",
+        "mimic": [
+          [
+            "fl_joint8",
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "base": "fr_joint7",
+        "mimic": [
+          [
+            "fr_joint8",
+            1.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "gripper_bias": 0.12,
+    "gripper_scale": [
+      -0.01,
+      0.045
+    ],
+    "homestate": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "delta_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "global_trans_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "robot_pose": [
+      [
+        0,
+        -0.65,
+        0.0,
+        0.707,
+        0,
+        0,
+        0.707
+      ]
+    ],
+    "planner": "curobo",
+    "dual_arm": true,
+    "rotate_lim": [
+      0,
+      1
+    ],
+    "grasp_perfect_direction": [
+      "front_right",
+      "front_left"
+    ],
+    "static_camera_list": [
+      {
+        "name": "head_camera",
+        "type": "D435",
+        "position": [
+          -0.032,
+          -0.45,
+          1.35
+        ],
+        "forward": [
+          0,
+          0.6,
+          -0.8
+        ],
+        "left": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "front_camera",
+        "type": "D435",
+        "position": [
+          0,
+          -0.45,
+          0.85
+        ],
+        "forward": [
+          0,
+          1,
+          -0.1
+        ],
+        "left": [
+          -1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "right_embodiment_config": {
+    "urdf_path": "./urdf/arx5_description_isaac.urdf",
+    "srdf_path": "./srdf/arx5_description_isaac.srdf",
+    "joint_stiffness": 1000,
+    "joint_damping": 200,
+    "gripper_stiffness": 1000,
+    "gripper_damping": 200,
+    "move_group": [
+      "fl_link6",
+      "fr_link6"
+    ],
+    "ee_joints": [
+      "fl_joint6",
+      "fr_joint6"
+    ],
+    "arm_joints_name": [
+      [
+        "fl_joint1",
+        "fl_joint2",
+        "fl_joint3",
+        "fl_joint4",
+        "fl_joint5",
+        "fl_joint6"
+      ],
+      [
+        "fr_joint1",
+        "fr_joint2",
+        "fr_joint3",
+        "fr_joint4",
+        "fr_joint5",
+        "fr_joint6"
+      ]
+    ],
+    "gripper_name": [
+      {
+        "base": "fl_joint7",
+        "mimic": [
+          [
+            "fl_joint8",
+            1.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "base": "fr_joint7",
+        "mimic": [
+          [
+            "fr_joint8",
+            1.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "gripper_bias": 0.12,
+    "gripper_scale": [
+      -0.01,
+      0.045
+    ],
+    "homestate": [
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "delta_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "global_trans_matrix": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        0,
+        0,
+        -1
+      ]
+    ],
+    "robot_pose": [
+      [
+        0,
+        -0.65,
+        0.0,
+        0.707,
+        0,
+        0,
+        0.707
+      ]
+    ],
+    "planner": "curobo",
+    "dual_arm": true,
+    "rotate_lim": [
+      0,
+      1
+    ],
+    "grasp_perfect_direction": [
+      "front_right",
+      "front_left"
+    ],
+    "static_camera_list": [
+      {
+        "name": "head_camera",
+        "type": "D435",
+        "position": [
+          -0.032,
+          -0.45,
+          1.35
+        ],
+        "forward": [
+          0,
+          0.6,
+          -0.8
+        ],
+        "left": [
+          -1,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "front_camera",
+        "type": "D435",
+        "position": [
+          0,
+          -0.45,
+          0.85
+        ],
+        "forward": [
+          0,
+          1,
+          -0.1
+        ],
+        "left": [
+          -1,
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

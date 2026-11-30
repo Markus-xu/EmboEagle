@@ -1,0 +1,314 @@
+{
+  "observe_and_pickup": {
+    "task": "observe_and_pickup",
+    "goal": "Initially, there is one target object on the shelf and five random objects on the table. Then, a screen obscures the target object. Pick up the corresponding target object from the table and lift it up.",
+    "instruction_type": "unseen",
+    "description_path": "evaluation/annotations/observe_and_pickup/task_instruction.json",
+    "description_sha256": "85d04148fe46be5a5f0eaebc0e12de0bbae04c5600bac29420cceda0b347a2b5",
+    "annotation_path": "evaluation/annotations/observe_and_pickup/language_annotation.json",
+    "annotation_sha256": "fe181dcc6611a066e9247e07e5aa5c356d8a133380cc3d9f34daaf02d99f78d6",
+    "variants": [
+      {
+        "id": 0,
+        "instructions": [
+          "Wait for wall appear.",
+          "Pick up the target object."
+        ],
+        "key": "variant_0"
+      }
+    ]
+  },
+  "swap_T": {
+    "task": "swap_T",
+    "goal": "Swap the poses of the two T-blocks, including both position and orientation.",
+    "instruction_type": "unseen",
+    "description_path": "evaluation/annotations/swap_T/task_instruction.json",
+    "description_sha256": "a3e495c4c10bd489588c1e8ab5921adcac4e4cb5beaf47abd31e2b6ed5564ebf",
+    "annotation_path": "evaluation/annotations/swap_T/language_annotation.json",
+    "annotation_sha256": "8906f99c80fd329f6d2380f92750f5f5721cf57df322ba4e2d6b3d42aff0fe31",
+    "variants": [
+      {
+        "id": 0,
+        "instructions": [
+          "Pick up both T-blocks with dual arms.",
+          "Move dual arms to original position.",
+          "Use the left arm to place the red T-block into the initial pose of the blue T-block.",
+          "Use the right arm to place the blue T-block into the initial pose of the red T-block."
+        ],
+        "key": "variant_0"
+      }
+    ]
+  },
+  "press_button": {
+    "task": "press_button",
+    "goal": "Observe the two numbers on the table. Press the left button the number of times corresponding to the number on the left, and press the middle button the number of times corresponding to the number on the right. Then press the right button once to confirm.",
+    "instruction_type": "unseen",
+    "description_path": "evaluation/annotations/press_button/task_instruction.json",
+    "description_sha256": "f940969e9489c6f05a032007a17ffe66a729ae171d8b92eac411635241cb15b6",
+    "annotation_path": "evaluation/annotations/press_button/language_annotation.json",
+    "annotation_sha256": "74b77eeefdf478d6ffd8dc967fcacf86f6a8fac6d460cedbe7e4bbbd70196ba0",
+    "variants": [
+      {
+        "id": 0,
+        "instructions": [
+          "Press the left button one time.",
+          "Press the middle button one time.",
+          "Press the confirm button."
+        ],
+        "key": "variant_0"
+      }
+    ]
+  },
+  "rearrange_blocks": {
+    "task": "rearrange_blocks",
+    "goal": "Move the block between the two mats onto the empty mat, press the button, then move the other block (the one that started on a mat) to the space between the two mats.",
+    "instruction_type": "unseen",
+    "description_path": "evaluation/annotations/rearrange_blocks/task_instruction.json",
+    "description_sha256": "41ca10f14885e4a6e2b2a3067ab104cee4af8ac3c56727ebe27baab2a3f6b878",
+    "annotation_path": "evaluation/annotations/rearrange_blocks/language_annotation.json",
+    "annotation_sha256": "78066ed0866bfb3de3b6f76fe464d43ea811aef658bf8fff0aa8a6e48e23bd5b",
+    "variants": [
+      {
+        "id": 0,
+        "instructions": [
+          "Pick up the left block and move it to the left empty mat.",
+          "Press button.",
+          "Pick up the right block and move it between the two mats."
+        ],
+        "key": "variant_0"
+      },
+      {
+        "id": 1,
+        "instructions": [
+          "Pick up the right block and move it to the right empty mat.",
+          "Press button.",
+          "Pick up the left block and move it between the two mats."
+        ],
+        "key": "variant_1"
+      }
+    ]
+  },
+  "put_back_block": {
+    "task": "put_back_block",
+    "goal": "There are four mats, one block, and a button on the table. One block is on one of the mats. First, put the block to the center, then press the button. Then, put the block back in its original position.",
+    "instruction_type": "unseen",
+    "description_path": "evaluation/annotations/put_back_block/task_instruction.json",
+    "description_sha256": "d09042a490c0e70d8bee79f6d086ddc2b500d7d9aff3a81f016e93bc9ec3b289",
+    "annotation_path": "evaluation/annotations/put_back_block/language_annotation.json",
+    "annotation_sha256": "bfaba38b4873dfc9b9fb2169fd498d13b613a54a9705817040c77f22488cd70b",
+    "variants": [
+      {
+        "id": 0,
+        "instructions": [
+          "Pick up the block and move it to the center position.",
+          "Press the button.",
+          "Move the block back to the front mat."
+        ],
+        "key": "variant_0"
+      },
+      {
+        "id": 1,
+        "instructions": [
+          "Pick up the block and move it to the center position.",
+          "Press the button.",
+          "Move the block back to the back mat."
+        ],
+        "key": "variant_1"
+      },
+      {
+        "id": 2,
+        "instructions": [
+          "Pick up the block and move it to the center position.",
+          "Press the button.",
+          "Move the block back to the left mat."
+        ],
+        "key": "variant_2"
+      },
+      {
+        "id": 3,
+        "instructions": [
+          "Pick up the block and move it to the center position.",
+          "Press the button.",
+          "Move the block back to the right mat."
+        ],
+        "key": "variant_3"
+      }
+    ]
+  },
+  "cover_blocks": {
+    "task": "cover_blocks",
+    "goal": "On the table, red, green, and blue blocks are arranged randomly along with three lids. From the current viewpoint, cover the blocks from left to right using the lids, and then uncover them again in the sequence red, green, and blue.",
+    "instruction_type": "unseen",
+    "description_path": "evaluation/annotations/cover_blocks/task_instruction.json",
+    "description_sha256": "c0c5664211e4bfcaa9e48611043815a2ab61b6bb1b648efef045ae65e91f41ec",
+    "annotation_path": "evaluation/annotations/cover_blocks/language_annotation.json",
+    "annotation_sha256": "f8b8d1b917c1247288b536f40c269817e57372c8af906214798fb6ff7152d90d",
+    "variants": [
+      {
+        "id": 0,
+        "instructions": [
+          "Cover the left block with the left cover.",
+          "Cover the middle block with the middle cover.",
+          "Cover the right block with the right cover.",
+          "Open the right cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the middle cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the left cover to uncover the blocks in the order of red, green, and blue."
+        ],
+        "key": "variant_0"
+      },
+      {
+        "id": 1,
+        "instructions": [
+          "Cover the left block with the left cover.",
+          "Cover the middle block with the middle cover.",
+          "Cover the right block with the right cover.",
+          "Open the left cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the middle cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the right cover to uncover the blocks in the order of red, green, and blue."
+        ],
+        "key": "variant_1"
+      },
+      {
+        "id": 2,
+        "instructions": [
+          "Cover the left block with the left cover.",
+          "Cover the middle block with the middle cover.",
+          "Cover the right block with the right cover.",
+          "Open the middle cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the left cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the right cover to uncover the blocks in the order of red, green, and blue."
+        ],
+        "key": "variant_2"
+      },
+      {
+        "id": 3,
+        "instructions": [
+          "Cover the left block with the left cover.",
+          "Cover the middle block with the middle cover.",
+          "Cover the right block with the right cover.",
+          "Open the right cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the left cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the middle cover to uncover the blocks in the order of red, green, and blue."
+        ],
+        "key": "variant_3"
+      },
+      {
+        "id": 4,
+        "instructions": [
+          "Cover the left block with the left cover.",
+          "Cover the middle block with the middle cover.",
+          "Cover the right block with the right cover.",
+          "Open the middle cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the right cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the left cover to uncover the blocks in the order of red, green, and blue."
+        ],
+        "key": "variant_4"
+      },
+      {
+        "id": 5,
+        "instructions": [
+          "Cover the left block with the left cover.",
+          "Cover the middle block with the middle cover.",
+          "Cover the right block with the right cover.",
+          "Open the left cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the right cover to uncover the blocks in the order of red, green, and blue.",
+          "Open the middle cover to uncover the blocks in the order of red, green, and blue."
+        ],
+        "key": "variant_5"
+      }
+    ]
+  },
+  "swap_blocks": {
+    "task": "swap_blocks",
+    "goal": "There are three traies on the table, and two blocks are placed in two different traies. You may move only one block at a time, and each tray can hold at most one block. Swap the positions of the two blocks. Finally press the button.",
+    "instruction_type": "unseen",
+    "description_path": "evaluation/annotations/swap_blocks/task_instruction.json",
+    "description_sha256": "dca29a86565cc071d6e6bf42ec9038dc40086ca2550b3948355fed2dfd44da63",
+    "annotation_path": "evaluation/annotations/swap_blocks/language_annotation.json",
+    "annotation_sha256": "07c9b97dd03375e5ff44be35bf7cce37523562cb8d0aecff6e0bd201163fed95",
+    "variants": [
+      {
+        "id": 0,
+        "instructions": [
+          "Use right arm to pick up the right block and move it to the middle tray.",
+          "Use right arm to pick up the left block and move it to the right tray.",
+          "Use right arm to pick up the right block and move it to the right tray.",
+          "Use left arm to pick up the left block and move it to the left tray.",
+          "Press the button."
+        ],
+        "key": "variant_0"
+      },
+      {
+        "id": 1,
+        "instructions": [
+          "Use right arm to pick up the left block and move it to the right tray.",
+          "Use right arm to pick up the right block and move it to the right tray.",
+          "Use left arm to pick up the left block and move it to the left tray.",
+          "Use right arm to pick up the right block and move it to the middle tray.",
+          "Press the button."
+        ],
+        "key": "variant_1"
+      },
+      {
+        "id": 2,
+        "instructions": [
+          "Use left arm to pick up the left block and move it to the left tray.",
+          "Use right arm to pick up the right block and move it to the middle tray.",
+          "Use right arm to pick up the left block and move it to the right tray.",
+          "Use right arm to pick up the right block and move it to the right tray.",
+          "Press the button."
+        ],
+        "key": "variant_2"
+      }
+    ]
+  },
+  "blocks_ranking_try": {
+    "task": "blocks_ranking_try",
+    "goal": "There is a button and three colored cubes arranged in a random row on the table. Each time the cubes are rearranged, the arm presses the button until the arrangement is successful.",
+    "instruction_type": "unseen",
+    "description_path": "evaluation/annotations/blocks_ranking_try/task_instruction.json",
+    "description_sha256": "80295dcf3f5b147773c30b20d1aa5a4f99b5d7c18233c08b3b60cb84174e22cd",
+    "annotation_path": "evaluation/annotations/blocks_ranking_try/language_annotation.json",
+    "annotation_sha256": "7a008e1bf85b8e2b5295aeab9dc428a7058a323567f2159352898b9393ad4a85",
+    "variants": [
+      {
+        "id": 0,
+        "instructions": [
+          "Press the button.",
+          "Swap the middle block and the right block.",
+          "Press the button.",
+          "Swap the left block and the right block.",
+          "Press the button.",
+          "Swap the left block and the middle block.",
+          "Press the button.",
+          "Swap the middle block and the right block.",
+          "Press the button.",
+          "Swap the left block and the right block.",
+          "Press the button."
+        ],
+        "key": "variant_0"
+      }
+    ]
+  },
+  "battery_try": {
+    "task": "battery_try",
+    "goal": "There are two batteries and a battery slot on the table. Combining the two batteries in different orientations causes the dashboard needle to rotate.",
+    "instruction_type": "unseen",
+    "description_path": "evaluation/annotations/battery_try/task_instruction.json",
+    "description_sha256": "20cf1990717d309cee64b41db0d308bea65cf0b0e01f3eb3a91d2d1bdc13cb17",
+    "annotation_path": "evaluation/annotations/battery_try/language_annotation.json",
+    "annotation_sha256": "29c39a209910720ed92715226297f167f33c9552ee9cb4985ef240356f4ac795",
+    "variants": [
+      {
+        "id": 0,
+        "instructions": [
+          "Use dual arm to pick up the batteries and place them into the battery slots in the positive direction.",
+          "Pick up the left battery and place it into the battery slot in the negative direction.",
+          "Pick up the right battery and place it into the battery slot in the negative direction.",
+          "Pick up the left battery and place it into the battery slot in the positive direction."
+        ],
+        "key": "variant_0"
+      }
+    ]
+  }
+}
