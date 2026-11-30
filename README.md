@@ -193,4 +193,4 @@ If you find EmboEagle useful in your research, please cite our paper:
 
 EmboEagle is released under the [Apache License 2.0](LICENSE). Third-party attributions, component licenses, and modification notices are documented in [NOTICE](NOTICE) and [LICENSES/](LICENSES/).
 
-We thank the authors of [Long-WAM](https://github.com/NVlabs/LongLive/tree/main/Long-WAM), [RMBench](https://github.com/RoboTwin-Platform/RMBench), [VoLoAgent](https://github.com/NVlabs/VoLoAgent), [Spotter](https://github.com/zqc3117/Spotter), [GraspGen](https://github.com/NVlabs/GraspGen), and [SAM 3](https://github.com/facebookresearch/sam3) for making their code and benchmarks available.
+We thank the authors of [Long-WAM](https://github.com/NVlabs/LongLive/tree/main/Long-WAM), [RMBench](https://github.com/RoboTwin-Platform/RMBench), [VoLoAgent](https://github.com/NVlabs/VoLoAgent), [Spotter](https://github.com/zqc3117/Spotter), [GraspGen](https://github.com/NVlabs/GraspGen), and [SAM 3](https://github.com/facebookresearch/sam3) for making their code and benchmarks available. 
