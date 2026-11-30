@@ -1,0 +1,98 @@
+[
+  {
+    "kind": "models",
+    "repo": "Efficient-Large-Model/Long-WAM-LIBERO-IDM",
+    "revision": "eca2710140fc0d03a2b0259db1d49d5ca60d5122",
+    "name": "model.pt",
+    "size": 12041735609,
+    "sha256": "2596885d07af089e83ebaf2e1cfc6cee9dc4001e5cfd90b279e60d02a32aaf17"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "KITCHEN_SCENE1_10_put_the_cream_cheese_in_the_nearest_basket_and_place_the_empty_basket_in_the_center_demo.hdf5",
+    "size": 19947570362,
+    "sha256": "bcb9357581d17a6312a34c1f7bd855b9bb7357ca3d5a6aa1c5be2d2a58e1d85b"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "KITCHEN_SCENE1_1_pick_up_the_bowl_and_place_it_back_on_the_plate_demo.hdf5",
+    "size": 9668822790,
+    "sha256": "1737ddd2f460fc2f9f2fef735cb0f373c2ac86b5d4e9ed7a6ebe9a2f00742b22"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "KITCHEN_SCENE1_2_lift_the_bottle_and_put_it_down_on_the_plate_demo.hdf5",
+    "size": 10119251245,
+    "sha256": "552ed9aea42960667a1319bcb4a5d45ae6df397e29bfcc733ed8df0f34a786a5"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "KITCHEN_SCENE1_3_lift_the_bowl_and_place_it_back_on_the_plate_3_times_demo.hdf5",
+    "size": 18431683248,
+    "sha256": "bffe4eff3a7648ede07d04b4f573367ad34d30200390826f7c072bdd1603cb9f"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "KITCHEN_SCENE1_4_pick_up_the_bottle_and_put_it_down_the_plate_3_times_demo.hdf5",
+    "size": 18478895915,
+    "sha256": "023ecc0846fc3cc16fdfb9fb21246ba3731df883b6d42769b571bc57be26d4d9"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "KITCHEN_SCENE1_5_lift_the_bowl_and_place_it_back_on_the_plate_5_times_demo.hdf5",
+    "size": 24680756756,
+    "sha256": "7b31866d19f22aee8caea420a2ff74f9857b4912f9a4b960c747395fcdd55bdf"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "KITCHEN_SCENE1_6_pick_up_the_bowl_and_place_it_on_the_plate_7_times_demo.hdf5",
+    "size": 36965836104,
+    "sha256": "b946659bbbf98c457aab337357cea1738c2a527f32472f41499123012f23117d"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "KITCHEN_SCENE1_7_swap_the_2_bowls_on_their_plates_using_the_empty_plate_demo.hdf5",
+    "size": 23366117457,
+    "sha256": "8cbe1c2e7b5d1664fdc7e08c773aa0beabbc4ba5079bf47d4a10f9e6c9190757"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "KITCHEN_SCENE1_8_rotate_the_3_bowls_on_their_plates_from_left_to_right_using_the_empty_plate_demo.hdf5",
+    "size": 28219269155,
+    "sha256": "399061494f4a0b4ac8a5ce646aa5755a6698ec65fbd4e6843143de5e95c1c555"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "KITCHEN_SCENE1_9_put_the_cream_cheese_in_the_nearest_basket_and_place_that_basket_in_the_center_demo.hdf5",
+    "size": 20858283876,
+    "sha256": "f825fa2f8094f5ec45994e354dcee0ded16e8c6f9d046d4a0e2b919441246748"
+  },
+  {
+    "kind": "datasets",
+    "repo": "libero-mem/LIBERO-Mem",
+    "revision": "6df130c05b82e09294fa9534e84a069687b72d33",
+    "name": "metainfo.json",
+    "size": 713618260,
+    "sha256": "2afe9bc01f9579d4adeec63a6cf012f8560de3b5a4b7d5a96c0643c94777ad0c"
+  }
+]

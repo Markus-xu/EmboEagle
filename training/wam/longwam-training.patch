@@ -1,0 +1,682 @@
+diff --git a/Long-WAM/src/longwam/models/wan22/longwam_base.py b/Long-WAM/src/longwam/models/wan22/longwam_base.py
+index 04effef..b8176d3 100644
+--- a/Long-WAM/src/longwam/models/wan22/longwam_base.py
++++ b/Long-WAM/src/longwam/models/wan22/longwam_base.py
+@@ -2058,6 +2058,8 @@ class LongWAMBase(InferenceModelMixin, torch.nn.Module):
+             "step": step,
+             "torch_dtype": str(self.torch_dtype),
+         }
++        if getattr(self, "video_lora_config", None) is not None:
++            payload["video_lora_config"] = dict(self.video_lora_config)
+         if self.proprio_encoder is not None:
+             payload["proprio_encoder"] = self.proprio_encoder.state_dict()
+         if optimizer is not None:
+@@ -2067,6 +2069,9 @@ class LongWAMBase(InferenceModelMixin, torch.nn.Module):
+ 
+     def load_checkpoint(self, path, optimizer=None, strict=False):
+         payload = torch.load(path, map_location="cpu")
++        if "video_lora_config" in payload:
++            from .video_lora import inject_video_lora
++            inject_video_lora(self, payload["video_lora_config"])
+         if "mot" in payload:
+             result = self.mot.load_state_dict(payload["mot"], strict=strict)
+             if strict:
+diff --git a/Long-WAM/src/longwam/trainer.py b/Long-WAM/src/longwam/trainer.py
+index 2db1497..8e1957c 100644
+--- a/Long-WAM/src/longwam/trainer.py
++++ b/Long-WAM/src/longwam/trainer.py
+@@ -133,6 +133,9 @@ class Wan22Trainer:
+                 "restores an existing run, while init_checkpoint starts a new run."
+             )
+         self.checkpoint_strict = bool(cfg.get("checkpoint_strict", False))
++        self.finetune = OmegaConf.to_container(cfg.finetune, resolve=True) if cfg.get("finetune") else None
++        if self.finetune and self.finetune.get("scheme") != "action_full_video_lora":
++            raise ValueError("Unsupported finetune scheme")
+         self.lr_scheduler_type = str(cfg.lr_scheduler_type).strip().lower()
+         self.lr_warmup_ratio = float(cfg.get("lr_warmup_ratio", self.DEFAULT_LR_WARMUP_RATIO))
+         if not 0.0 <= self.lr_warmup_ratio < 1.0:
+@@ -205,14 +208,21 @@ class Wan22Trainer:
+         self._load_initialization_checkpoint_before_optimizer()
+         self._weight_checkpoint_loaded = False
+         self._load_weight_checkpoint_before_optimizer()
++        if self.finetune:
++            from .models.wan22.video_lora import inject_video_lora
++            inject_video_lora(self.model, self.finetune["video_lora"])
+ 
+         # Freeze non-trainable modules before optimizer/deepspeed initialization.
+         # This keeps DiT (+ optional proprio encoder) as trainable when ZeRO builds optimizer state.
+-        self._apply_dit_only_train_mode(self.model)
+-        trainable_params = list(self.model.dit.parameters())
+-        proprio_encoder = getattr(self.model, "proprio_encoder", None)
+-        if proprio_encoder is not None:
+-            trainable_params.extend(list(proprio_encoder.parameters()))
++        self._apply_training_policy(self.model)
++        if self.finetune:
++            from .models.wan22.video_lora import scheme_b_parameter_groups
++            trainable_params = scheme_b_parameter_groups(self.model, self.finetune, self.learning_rate)
++        else:
++            trainable_params = list(self.model.dit.parameters())
++            proprio_encoder = getattr(self.model, "proprio_encoder", None)
++            if proprio_encoder is not None:
++                trainable_params.extend(list(proprio_encoder.parameters()))
+         self.optimizer = torch.optim.AdamW(
+             trainable_params,
+             lr=self.learning_rate,
+@@ -260,6 +270,16 @@ class Wan22Trainer:
+         ensure_dir(self.state_dir)
+         ensure_dir(self.eval_dir)
+ 
++        if self.finetune and self.accelerator.is_main_process:
++            from .models.wan22.video_lora import parameter_report
++            report = {"scheme": self.finetune["scheme"], "modules": parameter_report(self.model),
++                      "optimizer_groups": [{"name": g["name"], "initial_lr": g["initial_lr"],
++                                            "parameters": sum(p.numel() for p in g["params"])}
++                                           for g in self.optimizer.param_groups]}
++            with open(os.path.join(self.output_dir, "trainable_parameters.json"), "w") as handle:
++                json.dump(report, handle, indent=2)
++            logger.info("Fine-tuning parameter policy: %s", report)
++
+         self.model, self.optimizer, self.train_loader, self.scheduler = self.accelerator.prepare(
+             self.model, self.optimizer, self.train_loader, self.scheduler
+         )
+@@ -533,6 +553,8 @@ class Wan22Trainer:
+             optimizer_contract["beta2"] = float(self.adam_beta2)
+         if getattr(self, "_adam_epsilon_explicit", False):
+             optimizer_contract["epsilon"] = float(self.adam_epsilon)
++        if getattr(self, "finetune", None):
++            optimizer_contract["finetune"] = self.finetune
+ 
+         payload = {
+             "version": self.RESUME_CONTRACT_VERSION,
+@@ -944,10 +966,19 @@ class Wan22Trainer:
+         )
+ 
+     def _set_dit_only_train_mode(self):
+-        # Match DiffSynth's freeze_except("dit"): only DiT stays trainable/in-train-mode.
+-        logger.info("Setting DiT to train mode and freezing other model components.")
++        if getattr(self, "finetune", None):
++            logger.info("Training Action DiT, proprio encoder and Video LoRA; freezing video base/VAE/T5.")
++        else:
++            logger.info("Setting DiT to train mode and freezing other model components.")
+         model = self.accelerator.unwrap_model(self.model)
+-        self._apply_dit_only_train_mode(model)
++        self._apply_training_policy(model)
++
++    def _apply_training_policy(self, model):
++        if getattr(self, "finetune", None):
++            from .models.wan22.video_lora import apply_scheme_b
++            apply_scheme_b(model)
++        else:
++            self._apply_dit_only_train_mode(model)
+ 
+     @staticmethod
+     def _apply_dit_only_train_mode(model):
+@@ -1517,14 +1548,10 @@ class Wan22Trainer:
+                 )
+ 
+             with self.accelerator.accumulate(self.model):
+-                train_model = (
+-                    self.model
+-                    if hasattr(self.model, "training_loss")
+-                    else self.accelerator.unwrap_model(self.model)
+-                )
+-
+                 with self.accelerator.autocast():
+-                    loss, loss_dict = train_model.training_loss(sample)
++                    # LongWAM.forward delegates to training_loss. Go through the
++                    # prepared wrapper so DDP prepares gradient synchronization.
++                    loss, loss_dict = self.model(sample)
+                 self._require_finite_training_values(
+                     loss=loss,
+                     components=loss_dict,
+diff --git a/Long-WAM/configs/data/rmbench.yaml b/Long-WAM/configs/data/rmbench.yaml
+new file mode 100644
+index 0000000..8a47339
+--- /dev/null
++++ b/Long-WAM/configs/data/rmbench.yaml
+@@ -0,0 +1,195 @@
++# Long-WAM file attribution; existing upstream notices are retained below.
++# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
++# SPDX-License-Identifier: Apache-2.0
++# Provenance: Original Long-WAM implementation.
++# License texts and component notes: see THIRD_PARTY_NOTICES.md at the repository root.
++#
++# Licensed under the Apache License, Version 2.0 (the "License");
++# you may not use this file except in compliance with the License.
++# You may obtain a copy of the License at
++#
++#     http://www.apache.org/licenses/LICENSE-2.0
++#
++# Unless required by applicable law or agreed to in writing, software
++# distributed under the License is distributed on an "AS IS" BASIS,
++# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++# See the License for the specific language governing permissions and
++# limitations under the License.
++# End Long-WAM attribution.
++
++train:
++  _target_: longwam.datasets.lerobot.rmbench_v3.RMBenchVideoDataset
++  dataset_dirs:
++  - ${oc.env:RMBENCH_DATA_ROOT}
++  shape_meta:
++    images:
++    - key: cam_high
++      raw_shape:
++      - 3
++      - 240
++      - 320
++      shape:
++      - 3
++      - 240
++      - 320
++    - key: cam_left_wrist
++      raw_shape:
++      - 3
++      - 240
++      - 320
++      shape:
++      - 3
++      - 240
++      - 320
++    - key: cam_right_wrist
++      raw_shape:
++      - 3
++      - 240
++      - 320
++      shape:
++      - 3
++      - 240
++      - 320
++    action:
++    - key: default
++      raw_shape: 14
++      shape: 14
++    state:
++    - key: default
++      raw_shape: 14
++      shape: 14
++  num_frames: 81
++  past_obs_size: 48
++  action_chunk: 32
++  global_sample_stride: 1
++  action_video_freq_ratio: 4
++  video_size:
++  - 384
++  - 320
++  camera_key: null
++  val_set_proportion: 0
++  is_training_set: true
++  manifest_path: ${oc.env:RMBENCH_COMMON_ROOT}/artifacts/split.json
++  split: train
++  decode_only_sampled_video_frames: true
++  fail_on_sample_error: true
++  pretrained_norm_stats: ${oc.env:RMBENCH_COMMON_ROOT}/artifacts/dataset_stats.json
++  skip_padding_as_possible: false
++  concat_multi_camera: robotwin
++  processor:
++    _target_: longwam.datasets.lerobot.processors.longwam_processor.LongWAMProcessor
++    shape_meta: ${data.train.shape_meta}
++    num_obs_steps: ${data.train.num_frames}
++    num_image_steps: 21
++    num_output_cameras: 3
++    action_output_dim: 14
++    proprio_output_dim: 14
++    action_state_transforms: null
++    use_stepwise_action_norm: false
++    norm_default_mode: z-score
++    norm_exception_mode: null
++    action_state_merger:
++      _target_: longwam.datasets.lerobot.transforms.action_state_merger.ConcatLeftAlign
++    train_transforms:
++    - _target_: longwam.datasets.lerobot.transforms.image.ToTensor
++    - _target_: torchvision.transforms.Resize
++      size:
++      - 240
++      - 320
++    val_transforms:
++    - _target_: longwam.datasets.lerobot.transforms.image.ToTensor
++    - _target_: torchvision.transforms.Resize
++      size:
++      - 240
++      - 320
++  text_embedding_cache_dir: ${oc.env:RMBENCH_COMMON_ROOT}/artifacts/text_cache
++  context_len: 128
++  video_backend: pyav
++val:
++  _target_: longwam.datasets.lerobot.rmbench_v3.RMBenchVideoDataset
++  dataset_dirs:
++  - ${oc.env:RMBENCH_DATA_ROOT}
++  shape_meta:
++    images:
++    - key: cam_high
++      raw_shape:
++      - 3
++      - 240
++      - 320
++      shape:
++      - 3
++      - 240
++      - 320
++    - key: cam_left_wrist
++      raw_shape:
++      - 3
++      - 240
++      - 320
++      shape:
++      - 3
++      - 240
++      - 320
++    - key: cam_right_wrist
++      raw_shape:
++      - 3
++      - 240
++      - 320
++      shape:
++      - 3
++      - 240
++      - 320
++    action:
++    - key: default
++      raw_shape: 14
++      shape: 14
++    state:
++    - key: default
++      raw_shape: 14
++      shape: 14
++  num_frames: 81
++  past_obs_size: 48
++  action_chunk: 32
++  global_sample_stride: 1
++  action_video_freq_ratio: 4
++  video_size:
++  - 384
++  - 320
++  camera_key: null
++  val_set_proportion: 0
++  is_training_set: false
++  manifest_path: ${oc.env:RMBENCH_COMMON_ROOT}/artifacts/split.json
++  split: val
++  decode_only_sampled_video_frames: true
++  fail_on_sample_error: true
++  pretrained_norm_stats: ${oc.env:RMBENCH_COMMON_ROOT}/artifacts/dataset_stats.json
++  skip_padding_as_possible: false
++  concat_multi_camera: robotwin
++  processor:
++    _target_: longwam.datasets.lerobot.processors.longwam_processor.LongWAMProcessor
++    shape_meta: ${data.train.shape_meta}
++    num_obs_steps: ${data.train.num_frames}
++    num_image_steps: 21
++    num_output_cameras: 3
++    action_output_dim: 14
++    proprio_output_dim: 14
++    action_state_transforms: null
++    use_stepwise_action_norm: false
++    norm_default_mode: z-score
++    norm_exception_mode: null
++    action_state_merger:
++      _target_: longwam.datasets.lerobot.transforms.action_state_merger.ConcatLeftAlign
++    train_transforms:
++    - _target_: longwam.datasets.lerobot.transforms.image.ToTensor
++    - _target_: torchvision.transforms.Resize
++      size:
++      - 240
++      - 320
++    val_transforms:
++    - _target_: longwam.datasets.lerobot.transforms.image.ToTensor
++    - _target_: torchvision.transforms.Resize
++      size:
++      - 240
++      - 320
++  text_embedding_cache_dir: ${oc.env:RMBENCH_COMMON_ROOT}/artifacts/text_cache
++  context_len: 128
++  video_backend: pyav
+diff --git a/Long-WAM/src/longwam/datasets/lerobot/rmbench_v3.py b/Long-WAM/src/longwam/datasets/lerobot/rmbench_v3.py
+new file mode 100644
+index 0000000..b54c9e5
+--- /dev/null
++++ b/Long-WAM/src/longwam/datasets/lerobot/rmbench_v3.py
+@@ -0,0 +1,225 @@
++# SPDX-FileCopyrightText: Copyright (c) 2026 LongWAM experiment contributors
++# SPDX-License-Identifier: Apache-2.0
++# Provenance: Original Long-WAM local RMBench fine-tuning extension.
++
++"""Read-only RMBench LeRobot v3 windows, retaining source action/video alignment."""
++from collections import OrderedDict
++from functools import partial
++import hashlib
++import json
++from pathlib import Path
++
++import av
++import numpy as np
++import pyarrow as pa
++import pyarrow.parquet as pq
++import torch
++
++from .base_lerobot_dataset import build_resampled_frame_offsets
++from .robot_video_dataset import RobotVideoDataset
++
++
++CAMERAS = ("cam_high", "cam_left_wrist", "cam_right_wrist")
++TASK_NAMES = ("press_button", "swap_T", "observe_and_pickup", "blocks_ranking_try",
++              "place_block_mat", "rearrange_blocks", "put_back_block", "cover_blocks",
++              "battery_try", "swap_blocks")
++
++
++def file_sha256(path):
++    h = hashlib.sha256()
++    with Path(path).open("rb") as handle:
++        for chunk in iter(lambda: handle.read(4 * 1024 * 1024), b""):
++            h.update(chunk)
++    return h.hexdigest()
++
++
++def read_inventory(root):
++    root = Path(root)
++    info = json.loads((root / "meta/info.json").read_text())
++    if info["codebase_version"] != "v3.0" or info["robot_type"] != "aloha-agilex":
++        raise ValueError("Expected RMBench Aloha-AgileX LeRobot v3 data")
++    table = pa.concat_tables([pq.read_table(p) for p in sorted((root / "data").rglob("*.parquet"))])
++    table = table.sort_by("index")
++    arrays = {name: table[name].combine_chunks().to_numpy() for name in
++              ("episode_index", "frame_index", "timestamp", "task_index", "index")}
++    for key in ("observation.state", "action"):
++        col = table[key].combine_chunks()
++        if not np.all(np.diff(col.offsets.to_numpy()) == 14):
++            raise ValueError(f"{key} must have 14 entries per frame")
++        arrays[key] = col.values.to_numpy().reshape(-1, 14)
++        if not np.isfinite(arrays[key]).all():
++            raise ValueError(f"Non-finite {key}")
++    if len(table) != info["total_frames"] or not np.array_equal(arrays["index"], np.arange(len(table))):
++        raise ValueError("Frame count/global indices do not match metadata")
++    tasks = {int(x["task_index"]): x["task"] for x in pq.read_table(root / "meta/tasks.parquet").to_pylist()}
++    episodes = []
++    for path in sorted((root / "meta/episodes").rglob("*.parquet")):
++        cols = [k for k in pq.read_schema(path).names if not k.startswith("stats/")]
++        episodes.extend(pq.read_table(path, columns=cols).to_pylist())
++    episodes.sort(key=lambda e: e["episode_index"])
++    if len(episodes) != info["total_episodes"] or len({e["episode_index"] for e in episodes}) != len(episodes):
++        raise ValueError("Episode metadata is incomplete or duplicated")
++    expected_start = 0
++    for ep in episodes:
++        start, end = int(ep["dataset_from_index"]), int(ep["dataset_to_index"])
++        if start != expected_start or end - start != ep["length"] or end <= start:
++            raise ValueError(f"Invalid range for episode {ep['episode_index']}")
++        expected_start = end
++        if not np.all(arrays["episode_index"][start:end] == ep["episode_index"]):
++            raise ValueError("Episode ranges cross source boundaries")
++        if not np.array_equal(arrays["frame_index"][start:end], np.arange(end - start)):
++            raise ValueError("Non-contiguous source frame indices")
++        if not np.allclose(arrays["timestamp"][start:end], np.arange(end - start) / info["fps"], atol=1e-4):
++            raise ValueError("Timestamp mismatch with source video timeline")
++        task_id = int(arrays["task_index"][start])
++        if task_id not in tasks or not np.all(arrays["task_index"][start:end] == task_id):
++            raise ValueError("Expected one overall task per episode")
++        ep["task_index"] = task_id
++        for camera in CAMERAS:
++            prefix = f"videos/observation.images.{camera}"
++            duration = ep[prefix + "/to_timestamp"] - ep[prefix + "/from_timestamp"]
++            if abs(duration - ep["length"] / info["fps"]) > 0.51 / info["fps"]:
++                raise ValueError("Video metadata duration does not match episode")
++    if expected_start != len(table):
++        raise ValueError("Episode ranges do not cover all source rows")
++    return info, arrays, episodes, tasks
++
++
++class RMBenchV3Windows(torch.utils.data.Dataset):
++    def __init__(self, *, dataset_dirs, shape_meta, obs_size, past_obs_size, action_size,
++                 manifest_path, split, val_set_proportion=0, is_training_set=False,
++                 global_sample_stride=1, video_backend=None, episode_selection=None,
++                 per_dataset_episode_selection=None, image_sample_indices=None,
++                 fail_on_sample_error=True):
++        if len(dataset_dirs) != 1 or val_set_proportion or episode_selection or per_dataset_episode_selection:
++            raise ValueError("RMBench v3 uses one root and an explicit manifest split")
++        if video_backend not in (None, "pyav"):
++            raise ValueError("RMBench v3 adapter requires PyAV")
++        self.root = Path(dataset_dirs[0]).resolve()
++        self.info, self.arrays, all_episodes, self.tasks = read_inventory(self.root)
++        self.fps = float(self.info["fps"])
++        self.shape_meta = shape_meta
++        if [m["key"] for m in shape_meta["images"]] != list(CAMERAS):
++            raise ValueError("Expected head, left wrist, right wrist camera order")
++        for category in ("action", "state"):
++            if len(shape_meta[category]) != 1 or shape_meta[category][0]["key"] != "default" or shape_meta[category][0]["raw_shape"] != 14:
++                raise ValueError("RMBench requires one 14-D absolute joint field")
++        self.manifest = json.loads(Path(manifest_path).read_text())
++        for relative, digest in self.manifest["source_sha256"].items():
++            if file_sha256(self.root / relative) != digest:
++                raise ValueError(f"Dataset differs from split manifest: {relative}")
++        chosen = self.manifest["splits"][split]
++        by_id = {int(e["episode_index"]): e for e in all_episodes}
++        if len(chosen) != len(set(chosen)) or not chosen or set(chosen) - by_id.keys():
++            raise ValueError("Invalid episode allowlist")
++        self.episodes = sorted([by_id[i] for i in chosen], key=lambda e: (e["task_index"], e["episode_index"]))
++        self.ends = np.cumsum([e["length"] for e in self.episodes])
++        self.starts = np.r_[0, self.ends[:-1]]
++        self.obs_offsets = np.array(build_resampled_frame_offsets(start=-past_obs_size, size=obs_size, sample_stride=global_sample_stride))
++        self.image_offsets = self.obs_offsets if image_sample_indices is None else self.obs_offsets[list(image_sample_indices)]
++        self.action_offsets = np.array(build_resampled_frame_offsets(start=0, size=action_size, sample_stride=global_sample_stride))
++        self.processor = None
++        self.is_training_set = is_training_set
++        self.return_images = True
++        self._containers = OrderedDict()
++        self._frames = OrderedDict()
++        groups = []
++        names = []
++        for task_id in sorted({e["task_index"] for e in self.episodes}):
++            ix = [i for i, ep in enumerate(self.episodes) if ep["task_index"] == task_id]
++            groups.append((int(self.starts[ix[0]]), int(self.ends[ix[-1]])))
++            names.append(TASK_NAMES[task_id])
++        self.dataset_frame_ranges = tuple(groups)
++        self.dataset_group_names = tuple(names)
++        self.episode_data_index = {"from": torch.from_numpy(self.starts), "to": torch.from_numpy(self.ends)}
++        contract = {"manifest": self.manifest, "split": split, "obs_offsets": self.obs_offsets.tolist(),
++                    "action_offsets": self.action_offsets.tolist(), "image_offsets": self.image_offsets.tolist()}
++        self.sampling_signature = hashlib.sha256(json.dumps(contract, sort_keys=True).encode()).hexdigest()
++
++    def __len__(self):
++        return int(self.ends[-1])
++
++    def __getstate__(self):
++        state = dict(self.__dict__)
++        state["_containers"] = OrderedDict()
++        state["_frames"] = OrderedDict()
++        return state
++
++    def close(self):
++        for container in self._containers.values():
++            container.close()
++        self._containers.clear()
++        self._frames.clear()
++
++    def _set_return_images(self, flag):
++        self.return_images = bool(flag)
++
++    def set_processor(self, processor):
++        self.processor = processor.train() if self.is_training_set else processor.eval()
++
++    def _images(self, ep, camera, frame_indices):
++        key = f"observation.images.{camera}"
++        prefix = f"videos/{key}"
++        path = str(self.root / self.info["video_path"].format(video_key=key,
++                   chunk_index=ep[prefix + "/chunk_index"], file_index=ep[prefix + "/file_index"]))
++        # v3 files contain multiple episodes: apply their absolute video offset.
++        indices = np.rint((ep[prefix + "/from_timestamp"] + frame_indices / self.fps) * self.fps).astype(np.int64)
++        unique = sorted(set(indices.tolist()))
++        found = {i: self._frames[(path, i)] for i in unique if (path, i) in self._frames}
++        missing = [i for i in unique if i not in found]
++        if missing:
++            if path not in self._containers:
++                if len(self._containers) >= 6:
++                    self._containers.popitem(last=False)[1].close()
++                self._containers[path] = av.open(path)
++                self._containers[path].streams.video[0].codec_context.thread_count = 1
++            self._containers.move_to_end(path)
++            container = self._containers[path]
++            stream = container.streams.video[0]
++            container.seek(int((missing[0] / self.fps) / stream.time_base), backward=True, stream=stream)
++            needed = set(missing)
++            for frame in container.decode(stream):
++                actual = float(frame.pts * stream.time_base)
++                index = round(actual * self.fps)
++                if index in needed:
++                    if abs(actual - index / self.fps) > 0.51 / self.fps:
++                        raise ValueError("Decoded video timestamp mismatch")
++                    pixels = frame.to_ndarray(format="rgb24").transpose(2, 0, 1).copy()
++                    found[index] = pixels
++                    self._frames[(path, index)] = pixels
++                    needed.remove(index)
++                if not needed or index > missing[-1]:
++                    break
++            if needed:
++                raise ValueError(f"Missing video frames in {path}: {sorted(needed)}")
++            while len(self._frames) > 96:
++                self._frames.popitem(last=False)
++        return torch.from_numpy(np.stack([found[int(i)] for i in indices]))
++
++    def __getitem__(self, index):
++        index = int(index)
++        if not 0 <= index < len(self):
++            raise IndexError(index)
++        ep_idx = int(np.searchsorted(self.ends, index, side="right"))
++        ep = self.episodes[ep_idx]
++        frame = index - int(self.starts[ep_idx])
++        start, length = int(ep["dataset_from_index"]), int(ep["length"])
++        def window(offsets):
++            raw = frame + offsets
++            return np.clip(raw, 0, length - 1), torch.from_numpy((raw < 0) | (raw >= length))
++        obs, obs_pad = window(self.obs_offsets)
++        act, act_pad = window(self.action_offsets)
++        imgs, img_pad = window(self.image_offsets)
++        sample = {"idx": index, "episode_index": int(ep["episode_index"]), "frame_index": frame,
++                  "task": self.tasks[ep["task_index"]],
++                  "state": {"default": torch.from_numpy(self.arrays["observation.state"][start + obs].copy())},
++                  "action": {"default": torch.from_numpy(self.arrays["action"][start + act].copy())},
++                  "images": {}, "state_is_pad": obs_pad, "action_is_pad": act_pad, "image_is_pad": img_pad}
++        if self.return_images:
++            sample["images"] = {camera: self._images(ep, camera, imgs) for camera in CAMERAS}
++        return self.processor.preprocess(sample) if self.processor is not None else sample
++
++
++class RMBenchVideoDataset(RobotVideoDataset):
++    def __init__(self, *, manifest_path, split, **kwargs):
++        super().__init__(lerobot_dataset_cls=partial(RMBenchV3Windows, manifest_path=manifest_path, split=split), **kwargs)
+diff --git a/Long-WAM/src/longwam/models/wan22/video_lora.py b/Long-WAM/src/longwam/models/wan22/video_lora.py
+new file mode 100644
+index 0000000..18c73d3
+--- /dev/null
++++ b/Long-WAM/src/longwam/models/wan22/video_lora.py
+@@ -0,0 +1,113 @@
++# SPDX-FileCopyrightText: Copyright (c) 2026 LongWAM experiment contributors
++# SPDX-License-Identifier: Apache-2.0
++# Provenance: Original Long-WAM local RMBench fine-tuning extension.
++
++"""Video-only LoRA for continued WAM training; no PEFT wrapper or key alias changes."""
++import math
++import re
++
++import torch
++from torch import nn
++from torch.nn import functional as F
++
++
++TARGET_PATTERN = r"blocks\.\d+\.(self_attn|cross_attn)\.(q|k|v|o)"
++
++
++class LoRALinear(nn.Module):
++    def __init__(self, base: nn.Linear, rank: int, alpha: float):
++        super().__init__()
++        self.base = base
++        self.rank = int(rank)
++        self.scaling = float(alpha) / rank
++        self.lora_A = nn.Parameter(base.weight.new_empty((rank, base.in_features)))
++        self.lora_B = nn.Parameter(base.weight.new_zeros((base.out_features, rank)))
++        nn.init.kaiming_uniform_(self.lora_A, a=math.sqrt(5))
++        self.base.requires_grad_(False)
++
++    @property
++    def weight(self):
++        return self.base.weight
++
++    @property
++    def bias(self):
++        return self.base.bias
++
++    @property
++    def in_features(self):
++        return self.base.in_features
++
++    @property
++    def out_features(self):
++        return self.base.out_features
++
++    def forward(self, x):
++        delta = F.linear(F.linear(x, self.lora_A), self.lora_B)
++        return self.base(x) + delta * self.scaling
++
++
++def inject_video_lora(model, config):
++    """Idempotent injection, preserving video_expert == mot.mixtures['video']."""
++    config = dict(config)
++    rank, alpha = int(config["rank"]), float(config["alpha"])
++    if rank <= 0 or not math.isfinite(alpha) or alpha <= 0:
++        raise ValueError("LoRA rank and alpha must be positive")
++    if config.get("target_pattern", TARGET_PATTERN) != TARGET_PATTERN:
++        raise ValueError("Unsupported video LoRA target pattern")
++    normalized = {"rank": rank, "alpha": alpha, "target_pattern": TARGET_PATTERN}
++    old = getattr(model, "video_lora_config", None)
++    if old is not None:
++        if old != normalized:
++            raise ValueError(f"LoRA configuration differs from loaded checkpoint: {old} != {normalized}")
++        return
++    if model.video_expert is not model.mot.mixtures["video"]:
++        raise ValueError("Video expert aliases must reference the same module")
++    targets = [(name, module) for name, module in model.video_expert.named_modules()
++               if re.fullmatch(TARGET_PATTERN, name)]
++    if not targets or any(not isinstance(module, nn.Linear) for _, module in targets):
++        raise ValueError("Expected ordinary Linear video attention projections before LoRA injection")
++    for name, module in targets:
++        parent_name, child = name.rsplit(".", 1)
++        setattr(model.video_expert.get_submodule(parent_name), child, LoRALinear(module, rank, alpha))
++    model.video_lora_config = normalized
++
++
++def apply_scheme_b(model):
++    if not getattr(model, "video_lora_config", None):
++        raise ValueError("Scheme B requires injected video LoRA")
++    model.eval()
++    model.requires_grad_(False)
++    model.mot.train()
++    for name, p in model.video_expert.named_parameters():
++        p.requires_grad_(name.endswith(("lora_A", "lora_B")))
++    model.action_expert.requires_grad_(True)
++    if model.proprio_encoder is None:
++        raise ValueError("Scheme B expects a proprio encoder")
++    model.proprio_encoder.train().requires_grad_(True)
++
++
++def scheme_b_parameter_groups(model, config, default_lr):
++    groups = []
++    for name, module, lr in (
++        ("action", model.action_expert, config.get("action_lr", default_lr)),
++        ("video_lora", model.video_expert, config.get("video_lora_lr", default_lr)),
++        ("proprio", model.proprio_encoder, config.get("proprio_lr", default_lr)),
++    ):
++        if not math.isfinite(float(lr)) or float(lr) <= 0:
++            raise ValueError(f"Invalid learning rate for {name}: {lr}")
++        params = [p for p in module.parameters() if p.requires_grad]
++        if not params:
++            raise ValueError(f"Empty trainable parameter group: {name}")
++        groups.append({"name": name, "params": params, "lr": float(lr)})
++    actual = [id(p) for group in groups for p in group["params"]]
++    expected = {id(p) for p in model.parameters() if p.requires_grad}
++    if len(actual) != len(set(actual)) or set(actual) != expected:
++        raise ValueError("Optimizer groups must cover each trainable parameter exactly once")
++    return groups
++
++
++def parameter_report(model):
++    return {name: {"total": sum(p.numel() for p in module.parameters()),
++                   "trainable": sum(p.numel() for p in module.parameters() if p.requires_grad)}
++            for name in ("video_expert", "action_expert", "proprio_encoder", "vae", "text_encoder")
++            if (module := getattr(model, name, None)) is not None}

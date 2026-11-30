@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EmboEagleRMBenchMonitorResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "action",
+    "update_mode",
+    "repair_plan",
+    "reason"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "ongoing",
+        "achieved",
+        "abnormal"
+      ]
+    },
+    "action": {
+      "enum": [
+        "continue",
+        "update",
+        "recovery",
+        "assist"
+      ]
+    },
+    "update_mode": {
+      "enum": [
+        null,
+        "advance",
+        "replan"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "repair_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "op"
+        ],
+        "properties": {
+          "op": {
+            "enum": [
+              "lift",
+              "home",
+              "bind",
+              "bind_reference",
+              "grasp_point",
+              "place_ref",
+              "place_point",
+              "release",
+              "press_point"
+            ]
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "update"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "update_mode": {
+            "enum": [
+              "advance",
+              "replan"
+            ]
+          },
+          "repair_plan": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "update_mode": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "continue"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "repair_plan": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": [
+              "recovery",
+              "assist"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "repair_plan": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

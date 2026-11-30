@@ -1,0 +1,12 @@
+output_dir: ${oc.env:LIBEROMEM_OUTPUT}/action
+resume: ${oc.env:LIBEROMEM_OUTPUT}/video/checkpoints/weights/step_010000.pt
+max_steps: 30000
+learning_rate: 1.0e-5
+finetune:
+  stage: action
+model:
+  loss: {lambda_video: 0.0, lambda_action: 1.0}
+staged:
+  stage: action
+  previous_stage_steps: 10000
+  keep_weight_steps: [10000, 30000]

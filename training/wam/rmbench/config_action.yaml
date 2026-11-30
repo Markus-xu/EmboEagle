@@ -1,0 +1,23 @@
+output_dir: ${oc.env:RMBENCH_STAGED_OUTPUT}/action
+resume: ${oc.env:RMBENCH_STAGED_OUTPUT}/video/checkpoints/weights/step_010000.pt
+max_steps: 30000
+learning_rate: 1.0e-05
+mixed_precision: bf16
+finetune:
+  stage: action
+  parameter_dtype: float32
+  freeze_proprio: true
+model:
+  loss:
+    lambda_video: 0.0
+    lambda_action: 1.0
+staged:
+  stage: action
+  previous_stage_steps: 10000
+  audit_hashes: true
+  profile_warmup_steps: 3
+lr_warmup_ratio: 0.016666666666666666
+save_every: 10000
+save_state_every: 1000
+milestone_weights_keep: 3
+latest_states_keep: 1

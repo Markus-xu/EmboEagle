@@ -1,0 +1,69 @@
+output_dir: ${oc.env:LIBEROMEM_OUTPUT}
+checkpoint_strict: true
+model_init_seed: 42
+seed: 42
+batch_size: 8
+gradient_accumulation_steps: 1
+expected_global_batch_size: 32
+num_workers: 4
+prefetch_factor: 2
+num_epochs: 10000
+learning_rate: 1.0e-5
+weight_decay: 0.01
+adam_beta1: 0.9
+adam_beta2: 0.95
+adam_epsilon: 1.0e-8
+lr_scheduler_type: cosine_hf
+lr_warmup_ratio: 0.05
+mixed_precision: bf16
+max_grad_norm: 1.0
+log_every: 10
+save_every: 10000
+save_state_every: 1000
+save_final_state: false
+save_final_weights: true
+checkpoint_keep_last: null
+milestone_weights_keep: 2
+latest_states_keep: 1
+eval_every: 0
+sampler:
+  strategy: hierarchical
+  domain_weights: null
+  domain_strategies: {'1': group_uniform, '2': group_uniform, '3': group_uniform, '4': group_uniform, '5': group_uniform, '6': group_uniform, '7': group_uniform, '8': group_uniform, '9': group_uniform, '10': group_uniform}
+finetune:
+  scheme: action_full_video_lora
+  parameter_dtype: float32
+  freeze_proprio: true
+  action_lr: 1.0e-5
+  video_lora_lr: 5.0e-5
+  proprio_lr: 1.0e-5
+  video_lora:
+    rank: 32
+    alpha: 32
+model:
+  load_text_encoder: false
+  longlive_video_weights: null
+  action_dit_pretrained_path: null
+  skip_dit_load_from_pretrain: true
+  skip_video_dit_load_from_pretrain: true
+  skip_action_dit_load_from_pretrain: true
+data:
+  train:
+    _target_: dataset.MemVideoDataset
+    dataset_dirs: ["${oc.env:LIBEROMEM_DATA_ROOT}"]
+    manifest_path: ${oc.env:LIBEROMEM_ARTIFACTS}/manifest.json
+    split: train
+    pretrained_norm_stats: ${oc.env:LIBEROMEM_ARTIFACTS}/dataset_stats.json
+    text_embedding_cache_dir: ${oc.env:LIBEROMEM_ARTIFACTS}/text_cache
+    decode_only_sampled_video_frames: true
+    processor:
+      num_image_steps: 21
+    fail_on_sample_error: true
+    skip_padding_as_possible: false
+    val_set_proportion: 0.0
+    global_sample_stride: 1
+    is_training_set: true
+staged:
+  audit_hashes: true
+  profile_warmup_steps: 2
+  validation_every: 2000

@@ -1,0 +1,43 @@
+# Modified for EmboEagle: distribution configuration.
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "emboeagle"
+version = "0.1.0"
+description = "EmboEagle: visual monitoring and geometric recovery for robot policies"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "LICENSES/*"]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "openai>=1.0",
+    "opencv-python-headless>=4.8",
+    "pillow>=10.0",
+    "json-numpy>=2.0,<2.1",
+    "jsonschema>=4.0",
+    "pyyaml>=6.0",
+    "requests>=2.28",
+    "scipy>=1.10",
+    "transforms3d>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/Markus-xu/EmboEagle"
+Paper = "https://arxiv.org/abs/2611.31173"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+include = ["emboeagle*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

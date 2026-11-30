@@ -1,0 +1,18 @@
+output_dir: ${oc.env:RMBENCH_STAGED_OUTPUT}/video
+resume: ${oc.env:LONGWAM_CHECKPOINT_ROOT}/robotwin2_idm/model.pt
+max_steps: 10000
+learning_rate: 5.0e-5
+mixed_precision: bf16
+finetune:
+  stage: video
+  parameter_dtype: float32
+  freeze_proprio: true
+model:
+  loss:
+    lambda_video: 1.0
+    lambda_action: 0.0
+staged:
+  stage: video
+  previous_stage_steps: 0
+  audit_hashes: true
+  profile_warmup_steps: 3

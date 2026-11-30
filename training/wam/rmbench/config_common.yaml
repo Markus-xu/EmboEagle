@@ -1,0 +1,26 @@
+# Keep the established frame windows and sampler; filter only task ID 4.
+data:
+  train:
+    manifest_path: ${oc.env:RMBENCH_ARTIFACTS}/split.json
+    pretrained_norm_stats: ${oc.env:RMBENCH_ARTIFACTS}/dataset_stats.json
+    text_embedding_cache_dir: ${oc.env:RMBENCH_ARTIFACTS}/text_cache
+  val:
+    manifest_path: ${oc.env:RMBENCH_ARTIFACTS}/split.json
+    pretrained_norm_stats: ${oc.env:RMBENCH_ARTIFACTS}/dataset_stats.json
+    text_embedding_cache_dir: ${oc.env:RMBENCH_ARTIFACTS}/text_cache
+sampler:
+  strategy: dataset_uniform
+batch_size: 8
+gradient_accumulation_steps: 1
+expected_global_batch_size: 32
+lr_warmup_ratio: 0.05
+save_every: 10000
+save_state_every: 1000
+milestone_weights_keep: 2
+latest_states_keep: 1
+save_final_weights: true
+save_final_state: true
+action_loss:
+  normalization: fixed_horizon_global_correction
+  horizon: 32
+  correction: null  # Supplied from the immutable nine-task calibration artifact.

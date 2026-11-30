@@ -1,0 +1,12 @@
+output_dir: ${oc.env:LIBEROMEM_OUTPUT}/video
+resume: ${oc.env:LONGWAM_CHECKPOINT_ROOT}/libero_idm/model.pt
+max_steps: 10000
+learning_rate: 5.0e-5
+finetune:
+  stage: video
+model:
+  loss: {lambda_video: 1.0, lambda_action: 0.0}
+staged:
+  stage: video
+  previous_stage_steps: 0
+  keep_weight_steps: [10000]

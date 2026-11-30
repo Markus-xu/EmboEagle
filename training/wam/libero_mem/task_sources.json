@@ -1,0 +1,76 @@
+{
+  "repository": "https://github.com/libero-mem/libero-mem",
+  "commit": "0eee0defa4024e51511b6e15a79f30e9620209de",
+  "files": [
+    {
+      "path": "libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_10_put_the_cream_cheese_in_the_nearest_basket_and_place_the_empty_basket_in_the_center.bddl",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_10_put_the_cream_cheese_in_the_nearest_basket_and_place_the_empty_basket_in_the_center.bddl",
+      "sha256": "dd4a0e9b7ec2f3bf63693303c6351b2665be60fb49dee20fdfe10a414da39fe7"
+    },
+    {
+      "path": "libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_1_pick_up_the_bowl_and_place_it_back_on_the_plate.bddl",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_1_pick_up_the_bowl_and_place_it_back_on_the_plate.bddl",
+      "sha256": "6548e9c3b65ccad256766eb75faa0a0117391dd2b7260eb2088d40a324c6146c"
+    },
+    {
+      "path": "libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_2_lift_the_bottle_and_put_it_down_on_the_plate.bddl",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_2_lift_the_bottle_and_put_it_down_on_the_plate.bddl",
+      "sha256": "e2856c65e0671671f035f9e8563b81e77e5d8debf2ce18875501bc8aaf2effd8"
+    },
+    {
+      "path": "libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_3_lift_the_bowl_and_place_it_back_on_the_plate_3_times.bddl",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_3_lift_the_bowl_and_place_it_back_on_the_plate_3_times.bddl",
+      "sha256": "ac165850c39856f128a9ae28cf3e6fc6bada99aa015348362137ed4307359dc8"
+    },
+    {
+      "path": "libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_4_pick_up_the_bottle_and_put_it_down_the_plate_3_times.bddl",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_4_pick_up_the_bottle_and_put_it_down_the_plate_3_times.bddl",
+      "sha256": "161723a4e4f1e635a1707c6fb1774e0a1c5a7e0adff3a7be2c72049455283f65"
+    },
+    {
+      "path": "libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_5_lift_the_bowl_and_place_it_back_on_the_plate_5_times.bddl",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_5_lift_the_bowl_and_place_it_back_on_the_plate_5_times.bddl",
+      "sha256": "9de5a1a4681c3a2cbef4c7cb82c564d0f83e2407dfcc2fe4516e4401cc26ef7b"
+    },
+    {
+      "path": "libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_6_pick_up_the_bowl_and_place_it_on_the_plate_7_times.bddl",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_6_pick_up_the_bowl_and_place_it_on_the_plate_7_times.bddl",
+      "sha256": "c9e977056143c5bddeb22a98bbe2803c07c7743257359b6237df7b7bdeb0922f"
+    },
+    {
+      "path": "libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_7_swap_the_2_bowls_on_their_plates_using_the_empty_plate.bddl",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_7_swap_the_2_bowls_on_their_plates_using_the_empty_plate.bddl",
+      "sha256": "efbb7ba0384fdceb43c6abf6ba8172eeae0613aae478e5e791af5711927bb355"
+    },
+    {
+      "path": "libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_8_rotate_the_3_bowls_on_their_plates_from_left_to_right_using_the_empty_plate.bddl",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_8_rotate_the_3_bowls_on_their_plates_from_left_to_right_using_the_empty_plate.bddl",
+      "sha256": "c1cdc6c544b1e7ed82f1576e81981b206de88f35a9bcb2c7565da8f8f0a9160f"
+    },
+    {
+      "path": "libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_9_put_the_cream_cheese_in_the_nearest_basket_and_place_that_basket_in_the_center.bddl",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/bddl_files/libero_mem/KITCHEN_SCENE1_9_put_the_cream_cheese_in_the_nearest_basket_and_place_that_basket_in_the_center.bddl",
+      "sha256": "8f45362506199bea2b0be29d112de094bff35e465ddb6c1fd560346e91f2b32d"
+    },
+    {
+      "path": "libero/libero/envs/bddl_base_domain.py",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/libero/libero/envs/bddl_base_domain.py",
+      "sha256": "cc8a9a060a507bd139b9351f75a71d4e95396fa07ccf4d3250a07fc977d9b3d3"
+    },
+    {
+      "path": "scripts/mem_2_collect_demonstration.py",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/scripts/mem_2_collect_demonstration.py",
+      "sha256": "b0af53ff3bd907279028640730a4ebe97138cead6a29e7c09a7aa1cde57f9978"
+    },
+    {
+      "path": "scripts/mem_3_refine_demonstration.py",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/scripts/mem_3_refine_demonstration.py",
+      "sha256": "40f408d8dbfc28b24d7a857166ddeda08bfee9e40976599c79226f6b6b57b66a"
+    },
+    {
+      "path": "scripts/mem_task_object_nouns.py",
+      "url": "https://raw.githubusercontent.com/libero-mem/libero-mem/0eee0defa4024e51511b6e15a79f30e9620209de/scripts/mem_task_object_nouns.py",
+      "sha256": "6ce9a9547954a8d9b775f83f50e727e63671d63bd1f08fd98fd4d32a73ddfcbc"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EmboEagleMonitorResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "action",
+    "update_mode",
+    "repair_plan",
+    "reason"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "ongoing",
+        "achieved",
+        "abnormal"
+      ]
+    },
+    "action": {
+      "enum": [
+        "continue",
+        "update",
+        "recovery",
+        "assist"
+      ]
+    },
+    "update_mode": {
+      "enum": [
+        null,
+        "advance",
+        "replan"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "repair_plan": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "op"
+            ],
+            "properties": {
+              "op": {
+                "enum": [
+                  "lift",
+                  "home",
+                  "bind",
+                  "bind_reference",
+                  "grasp_point",
+                  "place_ref",
+                  "place_point",
+                  "release",
+                  "press_point"
+                ]
+              }
+            },
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "required": [
+              "op"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "grasp"
+              },
+              "grasp_target": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": [
+              "op"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "op": {
+                "const": "place"
+              },
+              "place_destination": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "place_target": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "place_relation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "place_held_object": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "place_stack": {
+                "type": "boolean"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "update"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "update_mode": {
+            "enum": [
+              "advance",
+              "replan"
+            ]
+          },
+          "repair_plan": {
+            "maxItems": 0
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "update_mode": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "const": "continue"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "repair_plan": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "action": {
+            "enum": [
+              "recovery",
+              "assist"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "repair_plan": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "repair_plan": {
+            "contains": {
+              "type": "object",
+              "required": [
+                "op"
+              ],
+              "properties": {
+                "op": {
+                  "enum": [
+                    "grasp",
+                    "place"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "repair_plan": {
+            "maxItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

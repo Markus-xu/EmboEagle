@@ -1,0 +1,50 @@
+checkpoint_strict: true
+model_init_seed: 42
+seed: 42
+batch_size: 8
+gradient_accumulation_steps: 1
+expected_global_batch_size: 32
+num_workers: 2
+prefetch_factor: 2
+num_epochs: 1000
+learning_rate: 1.0e-05
+weight_decay: 0.01
+lr_scheduler_type: cosine_hf
+lr_warmup_ratio: 0.05
+mixed_precision: bf16
+max_grad_norm: 1.0
+log_every: 10
+save_every: 10000
+save_state_every: 1000
+save_final_state: true
+save_final_weights: true
+checkpoint_keep_last: null
+milestone_weights_keep: 2
+latest_states_keep: 1
+protected_checkpoint_steps: []
+eval_every: 0
+sampler:
+  strategy: dataset_uniform
+finetune:
+  scheme: action_full_video_lora
+  action_lr: 1.0e-05
+  video_lora_lr: 5.0e-05
+  proprio_lr: 1.0e-05
+  video_lora:
+    rank: 32
+    alpha: 32
+model:
+  longlive_video_weights: null
+  action_dit_pretrained_path: null
+  skip_dit_load_from_pretrain: true
+  skip_video_dit_load_from_pretrain: true
+  skip_action_dit_load_from_pretrain: true
+  load_text_encoder: false
+  loss:
+    lambda_video: 1.0
+    lambda_action: 1.0
+data:
+  train:
+    _target_: rmbench_multitask_subtasks.RMBenchSubtaskVideoDataset
+  val:
+    _target_: rmbench_multitask_subtasks.RMBenchSubtaskVideoDataset

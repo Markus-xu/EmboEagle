@@ -1,0 +1,305 @@
+{
+  "version": 1,
+  "templates": {
+    "tools.controller:REPAIR_CONTRACT:001": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/controller.py",
+      "scope": "REPAIR_CONTRACT"
+    },
+    "tools.controller:_vlm_call:002": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/controller.py",
+      "scope": "_vlm_call"
+    },
+    "tools.geometry_tools:query:001": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/geometry_tools.py",
+      "scope": "query"
+    },
+    "tools.geometry_tools:query:002": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/geometry_tools.py",
+      "scope": "query"
+    },
+    "tools.geometry_tools:grasp:003": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/geometry_tools.py",
+      "scope": "grasp"
+    },
+    "tools.geometry_tools:place:004": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/geometry_tools.py",
+      "scope": "place"
+    },
+    "tools.geometry_tools:place:005": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/geometry_tools.py",
+      "scope": "place"
+    },
+    "tools.geometry_tools:place:006": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/geometry_tools.py",
+      "scope": "place"
+    },
+    "tools.geometry_tools:place:007": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/geometry_tools.py",
+      "scope": "place"
+    },
+    "tools.policy_runner:tool_recovery:001": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/policy_runner.py",
+      "scope": "tool_recovery"
+    },
+    "emboeagle.monitor_protocol:build_monitor_prompt:001": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/monitor_protocol.py",
+      "scope": "build_monitor_prompt"
+    },
+    "emboeagle.monitor_protocol:build_monitor_prompt:002": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/monitor_protocol.py",
+      "scope": "build_monitor_prompt"
+    },
+    "emboeagle.monitor_protocol:build_monitor_prompt:003": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/monitor_protocol.py",
+      "scope": "build_monitor_prompt"
+    },
+    "emboeagle.monitor_protocol:build_monitor_prompt:004": {
+      "kind": "segments",
+      "slots": 3,
+      "source": "emboeagle/monitor_protocol.py",
+      "scope": "build_monitor_prompt"
+    },
+    "emboeagle.failure_handlers.vlm:step:001": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/failure_handlers/vlm.py",
+      "scope": "step"
+    },
+    "emboeagle.failure_handlers.vlm:step:002": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/failure_handlers/vlm.py",
+      "scope": "step"
+    },
+    "emboeagle.failure_handlers.vlm:step:003": {
+      "kind": "segments",
+      "slots": 5,
+      "source": "emboeagle/failure_handlers/vlm.py",
+      "scope": "step"
+    },
+    "emboeagle.strategies.subgoal_base:DECOMPOSE_SHARED_PROMPT:001": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "DECOMPOSE_SHARED_PROMPT"
+    },
+    "emboeagle.strategies.subgoal_base:CHECK_DONE_SHARED_PROMPT:003": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "CHECK_DONE_SHARED_PROMPT"
+    },
+    "emboeagle.strategies.subgoal_base:_FRONT_CAM_NOTE:005": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_FRONT_CAM_NOTE"
+    },
+    "emboeagle.strategies.subgoal_base:RECYCLE_SYSTEM_PROMPT:006": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "RECYCLE_SYSTEM_PROMPT"
+    },
+    "emboeagle.strategies.subgoal_base:_build_image_message:008": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_build_image_message"
+    },
+    "emboeagle.strategies.subgoal_base:_build_image_message:009": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_build_image_message"
+    },
+    "emboeagle.strategies.subgoal_base:_build_image_message:010": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_build_image_message"
+    },
+    "emboeagle.strategies.subgoal_base:_build_check_message:011": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_build_check_message"
+    },
+    "emboeagle.strategies.subgoal_base:_build_check_message:012": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_build_check_message"
+    },
+    "emboeagle.strategies.subgoal_base:_build_check_message:013": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_build_check_message"
+    },
+    "emboeagle.strategies.subgoal_base:_build_check_message:014": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_build_check_message"
+    },
+    "emboeagle.strategies.subgoal_base:_build_check_message:015": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_build_check_message"
+    },
+    "emboeagle.strategies.subgoal_base:_build_check_message:016": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_build_check_message"
+    },
+    "emboeagle.strategies.subgoal_base:_build_check_message:017": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_build_check_message"
+    },
+    "emboeagle.strategies.subgoal_base:_recycle:022": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_recycle"
+    },
+    "emboeagle.strategies.subgoal_base:_recycle:023": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_recycle"
+    },
+    "emboeagle.strategies.subgoal_base:_recycle:024": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_recycle"
+    },
+    "emboeagle.strategies.subgoal_base:_recycle:025": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal_base.py",
+      "scope": "_recycle"
+    },
+    "emboeagle.strategies.subgoal:_DECOMPOSE_FORMAT_SUFFIX:001": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal.py",
+      "scope": "_DECOMPOSE_FORMAT_SUFFIX"
+    },
+    "emboeagle.strategies.subgoal:_decompose_and_setup:002": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal.py",
+      "scope": "_decompose_and_setup"
+    },
+    "emboeagle.strategies.subgoal:_check_binary:003": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/strategies/subgoal.py",
+      "scope": "_check_binary"
+    },
+    "emboeagle.strategies.subgoal:_check_full:004": {
+      "kind": "segments",
+      "slots": 3,
+      "source": "emboeagle/strategies/subgoal.py",
+      "scope": "_check_full"
+    },
+    "emboeagle.strategies.subgoal:CHECK_SYSTEM_PROMPT": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/strategies/subgoal.py",
+      "scope": "CHECK_SYSTEM_PROMPT"
+    },
+    "emboeagle.vlm.api:_call_vlm:008": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/vlm/api.py",
+      "scope": "_call_vlm"
+    },
+    "emboeagle.vlm.api:_call_vlm:009": {
+      "kind": "segments",
+      "slots": 2,
+      "source": "emboeagle/vlm/api.py",
+      "scope": "_call_vlm"
+    },
+    "emboeagle.vlm.api:_call_vlm:010": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/vlm/api.py",
+      "scope": "_call_vlm"
+    },
+    "emboeagle.vlm.api:_call_vlm:011": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "emboeagle/vlm/api.py",
+      "scope": "_call_vlm"
+    },
+    "emboeagle.place.destination:_VLM_POINT_SYSTEM_PROMPT:001": {
+      "kind": "text",
+      "slots": 0,
+      "source": "emboeagle/place/destination.py",
+      "scope": "_VLM_POINT_SYSTEM_PROMPT"
+    },
+    "emboeagle.place.destination:_vlm_point:002": {
+      "kind": "segments",
+      "slots": 2,
+      "source": "emboeagle/place/destination.py",
+      "scope": "_vlm_point"
+    },
+    "tools.controller:rmbench_repair_contract": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/controller.py",
+      "scope": "_vlm_call"
+    },
+    "tools.serve_vlm:api_messages:001": {
+      "kind": "segments",
+      "slots": 1,
+      "source": "tools/serve_vlm.py",
+      "scope": "api_messages"
+    },
+    "tools.serve_vlm:api_messages:002": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/serve_vlm.py",
+      "scope": "api_messages"
+    },
+    "tools.serve_vlm:api_messages:003": {
+      "kind": "text",
+      "slots": 0,
+      "source": "tools/serve_vlm.py",
+      "scope": "api_messages"
+    }
+  }
+}
